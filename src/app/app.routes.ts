@@ -15,6 +15,9 @@ import { Ajax } from '../Componentes/ajax/ajax';
 import { Ejc1 } from '../Componentes/Ejercicios/ejc1/ejc1';
 import { Ejc2 } from '../Componentes/Ejercicios/ejc2/ejc2';
 import { Cuaderno } from '../Componentes/Ejercicios/ejc3/cuaderno/cuaderno';
+import { Resumen } from '../Componentes/Ejercicios/ejc3/resumen/resumen';
+import { Notas } from '../Componentes/Ejercicios/ejc3/notas/notas';
+import { Ajustes } from '../Componentes/Ejercicios/ejc3/ajustes/ajustes';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'renderizadoCondicional', pathMatch: 'full' },
@@ -27,7 +30,7 @@ export const routes: Routes = [
   { path: 'comunicacionEntreComponentes', component: TareasConModal },
   { path: 'ajax', component: Ajax },
   { path: 'preguntas', component: PosiblesPreguntas },
-  
+
   {
     path: 'rutas',
     component: Rutas,
@@ -42,7 +45,15 @@ export const routes: Routes = [
   { path: 'ejc2', component: Ejc2 },
   { path: 'ejc3', component: Cuaderno },
 
-
+  {
+    path: 'cuaderno/:alumnoId',
+    component: Cuaderno,
+    children: [
+      { path: 'resumen', component: Resumen },
+      { path: 'notas', component: Notas },
+      { path: 'ajustes', component: Ajustes },
+    ],
+  },
 
   { path: '**', redirectTo: 'renderizadoCondicional' },
 ];

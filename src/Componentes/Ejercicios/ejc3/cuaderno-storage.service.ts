@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 
+
 type Nota = { id: number; texto: string; fecha: string };
 export type CuadernoData = {
   apodo: string;

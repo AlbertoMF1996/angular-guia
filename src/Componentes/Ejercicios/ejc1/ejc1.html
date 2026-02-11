@@ -22,8 +22,8 @@
         <span>Texto del aviso</span>
         <input
           class="input"
-          [value]="texto"
-          (input)="texto = $any($event.target).value"
+          [value]="pata"
+          (input)="pata = $any($event.target).value"
           placeholder="Ej: Examen el viernes"
         />
       </label>
@@ -67,7 +67,7 @@
               </button>
             </div>
 
-            <p class="text">{{ a.texto }}</p>
+            <p class="text">{{ a.pata }}</p>
           </li>
         }
       </ul>
