@@ -8,11 +8,10 @@
       class="todo__input"
       [value]="texto"
       (input)="texto = $any($event.target).value"
+      (keyup.enter)="agregar()"
       placeholder="Escribe una tarea..."
     />
-    <button class="btn btn--primary" type="button" (click)="agregar()">
-      Agregar
-    </button>
+    <button class="btn btn--primary" type="button" (click)="agregar()">Agregar</button>
   </div>
 
   @if (tareas.length === 0) {
@@ -26,9 +25,7 @@
         <li class="todo__item">
           <span class="todo__text">{{ t.texto }}</span>
 
-          <button class="btn btn--danger" type="button" (click)="eliminar(t.id)">
-            Eliminar
-          </button>
+          <button class="btn btn--danger" type="button" (click)="eliminar(t.id)">Eliminar</button>
         </li>
       }
     </ul>

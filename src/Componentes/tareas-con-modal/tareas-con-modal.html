@@ -5,7 +5,8 @@
   </p>
 
   <ul class="list">
-    @for (t of tareas; track t.id) {
+    @for (t of tareas; track t.id) { <!--for recorre el array Tarea y por cada tarea crea un <li> , t es la tarea actual en cada vuelta /
+       y track t.id sirve para que Angular identifique cada elemento por su id -->
       <li class="item">
         <span class="text">{{ t.titulo }}</span>
         <button class="btn btn--danger" type="button" (click)="abrirModalBorrado(t)">
@@ -16,8 +17,12 @@
   </ul>
 
   <!-- HIJO reutilizable -->
+   <!-- [propiedad]="expresión" → Property binding (de padre a hijo) -> pasale al hijo el valor de la variable modalAbierto(boolean) -->
+    <!--propiedad="texto" → atributo literal (string fijo)-> son strings fijos. No dependen de variables.-->
+    <!--(evento)="handler()" → Event binding (del hijo al padre) -> Cuando el hijo emita el evento confirmar, ejecuta confirmarBorrado() en el padre. -->
   <app-confirm-modal
     [abierto]="modalAbierto"
+    tipo="warning"
     titulo="Borrar tarea"
     [mensaje]="'¿Seguro que quieres borrar: ' + (tareaPendienteDeBorrar?.titulo ?? '') + '?'"
     textoConfirmar="Sí, borrar"

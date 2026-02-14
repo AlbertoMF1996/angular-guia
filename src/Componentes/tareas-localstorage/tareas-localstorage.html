@@ -29,10 +29,7 @@
 
       <label class="field">
         <span class="field__label">Prioridad</span>
-        <select
-          [value]="prioridad"
-          (change)="prioridad = $any($event.target).value"
-        >
+        <select [value]="prioridad" (change)="prioridad = $any($event.target).value">
           <option value="Baja">Baja</option>
           <option value="Media">Media</option>
           <option value="Alta">Alta</option>
@@ -45,9 +42,7 @@
     }
 
     <div class="actions">
-      <button type="button" class="btn btn--primary" (click)="guardar()">
-        Guardar
-      </button>
+      <button type="button" class="btn btn--primary" (click)="guardar()">Guardar</button>
     </div>
   </section>
 
@@ -57,8 +52,8 @@
       <div>
         <h3>🗂️ Tareas</h3>
         <p class="mini-info">
-          Pendientes: <strong>{{ pendientesFiltradas.length }}</strong>
-          · Completadas: <strong>{{ completadasFiltradas.length }}</strong>
+          Pendientes: <strong>{{ pendientesFiltradas.length }}</strong> · Completadas:
+          <strong>{{ completadasFiltradas.length }}</strong>
         </p>
       </div>
     </div>
@@ -66,10 +61,7 @@
     <div class="filters">
       <label class="filter">
         <span>Prioridad</span>
-        <select
-          [value]="filtroPrioridad"
-          (change)="filtroPrioridad = $any($event.target).value"
-        >
+        <select [value]="filtroPrioridad" (change)="filtroPrioridad = $any($event.target).value">
           <option value="Todas">Todas</option>
           <option value="Baja">Baja</option>
           <option value="Media">Media</option>
@@ -79,20 +71,12 @@
 
       <label class="filter">
         <span>Desde</span>
-        <input
-          type="date"
-          [value]="fechaDesde"
-          (input)="fechaDesde = $any($event.target).value"
-        />
+        <input type="date" [value]="fechaDesde" (input)="fechaDesde = $any($event.target).value" />
       </label>
 
       <label class="filter">
         <span>Hasta</span>
-        <input
-          type="date"
-          [value]="fechaHasta"
-          (input)="fechaHasta = $any($event.target).value"
-        />
+        <input type="date" [value]="fechaHasta" (input)="fechaHasta = $any($event.target).value" />
       </label>
 
       <button type="button" class="btn btn--ghost" (click)="limpiarFiltros()">
@@ -155,12 +139,12 @@
 
     <!-- Completadas (menú plegable debajo) -->
     <div class="fold">
-      <button
-        type="button"
-        class="fold__btn"
-        (click)="mostrarCompletadas = !mostrarCompletadas"
-      >
-        @if (mostrarCompletadas) { ▼ } @else { ▶ }
+      <button type="button" class="fold__btn" (click)="mostrarCompletadas = !mostrarCompletadas">
+        @if (mostrarCompletadas) {
+          ▼
+        } @else {
+          ▶
+        }
         Completadas ({{ completadasFiltradas.length }})
       </button>
 
@@ -177,9 +161,7 @@
                   <span class="id">ID: {{ t.idTarea }}</span>
 
                   <!-- Etiqueta: check verde -->
-                  <span class="badge done">
-                    ✅
-                  </span>
+                  <span class="badge done"> ✅ </span>
                 </div>
 
                 <div class="form form--readonly">
@@ -201,6 +183,9 @@
 
                 <div class="actions actions--between">
                   <span class="mini">✅ Completada</span>
+                  <button type="button" class="btn btn--danger" (click)="agregar(t.idTarea)">
+                    Agregar
+                  </button>
                   <button type="button" class="btn btn--danger" (click)="eliminar(t.idTarea)">
                     Eliminar
                   </button>

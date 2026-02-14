@@ -1,6 +1,11 @@
 <section class="page">
   <div class="page__badge">Ruta hija</div>
 
+  <button [routerLink]="['cap1']">Capítulo 1</button>
+  <button [routerLink]="['cap2']">Capítulo 2</button>
+  <button [routerLink]="['cap3']">Capítulo 3</button>
+  <router-outlet/>
+
   <h3 class="page__title">Página 3</h3>
   <p class="page__text">
     Esta vista se renderiza dentro del <code>router-outlet</code> del componente padre.
