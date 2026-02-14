@@ -15,6 +15,10 @@ import { Ajax } from '../Componentes/ajax/ajax';
 import { Ejc1 } from '../Componentes/Ejercicios/ejc1/ejc1';
 import { Ejc2 } from '../Componentes/Ejercicios/ejc2/ejc2';
 import { Cuaderno } from '../Componentes/Ejercicios/ejc3/cuaderno/cuaderno';
+import { Error404 } from './Pages/error404/error404';
+import { Capitulo1 } from '../Pages/ejemplo-route/pag3/Capitulos/capitulo1/capitulo1';
+import { Capitulo2 } from '../Pages/ejemplo-route/pag3/Capitulos/capitulo2/capitulo2';
+import { Capitulo3 } from '../Pages/ejemplo-route/pag3/Capitulos/capitulo3/capitulo3';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'renderizadoCondicional', pathMatch: 'full' },
@@ -27,22 +31,32 @@ export const routes: Routes = [
   { path: 'comunicacionEntreComponentes', component: TareasConModal },
   { path: 'ajax', component: Ajax },
   { path: 'preguntas', component: PosiblesPreguntas },
-  
+
   {
     path: 'rutas',
     component: Rutas,
     children: [
-      { path: '', redirectTo: 'pag1', pathMatch: 'full' },
+      { path: '', redirectTo: 'pag2', pathMatch: 'full' },
       { path: 'pag1', component: Pag1 },
       { path: 'pag2', component: Pag2 },
-      { path: 'pag3', component: Pag3 },
+      {
+        path: 'pag3',
+        component: Pag3,
+        children: [
+          { path: 'cap1', component: Capitulo1 },
+          { path: 'cap2', component: Capitulo2 },
+          { path: 'cap3', component: Capitulo3 },
+        ],
+      },
     ],
   },
+
   { path: 'ejc1', component: Ejc1 },
   { path: 'ejc2', component: Ejc2 },
   { path: 'ejc3', component: Cuaderno },
 
-
-
-  { path: '**', redirectTo: 'renderizadoCondicional' },
+  { path: '**', component: Error404 },
 ];
+
+//path es el nombre de la propiedad (clave).
+//'404' es el valor de esa propiedad: un string. elijo yo

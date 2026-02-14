@@ -12,6 +12,12 @@ export class ConfirmModal {
   @Input() abierto = false;
   @Input() titulo = 'Confirmación';
   @Input() mensaje = '¿Seguro que quieres continuar?';
+  @Input() tipo: 'warning' | 'info' = 'info';
+  //tipo: -> es la propiedad que existirá en la clase
+  //'warning' | 'info' -> solo permite esos 2 valores
+  // 'info' -> si el padre No manda nada, sera 'info' por defecto
+
+  //en este caso el hijo ya acepta: tipo="warning" o tipo="info".
 
   @Input() textoConfirmar = 'Sí, borrar';
   @Input() textoCancelar = 'Cancelar';

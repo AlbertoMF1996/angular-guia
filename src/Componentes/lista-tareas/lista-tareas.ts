@@ -20,7 +20,7 @@ export class ListaTareas {
   }
 
   eliminar(id: number) {
-    this.tareas = this.tareas.filter(t => t.id !== id);
+    this.tareas = this.tareas.filter((t) => t.id !== id);
   }
 
   trackById(_: number, t: Tarea) {
