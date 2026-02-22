@@ -5,14 +5,14 @@
     class="input"
     [value]="texto"
     (input)="texto = $any($event.target).value"
-    placeholder="Nota (máx 40)"
+    placeholder="Nota (máx 40 carácteres)"
   />
   <button class="btn" type="button" (click)="agregar()">Añadir</button>
 </div>
 
 @if (error) { <p class="error">{{ error }}</p> }
 
-@if (data?.notas?.length === 0) {
+@if (!data || data.notas.length === 0) {
   <p class="hint">No hay notas todavía.</p>
 } @else {
   <ul class="list">

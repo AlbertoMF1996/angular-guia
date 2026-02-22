@@ -18,6 +18,7 @@
   <!-- HIJO reutilizable -->
   <app-confirm-modal
     [abierto]="modalAbierto"
+    tipo = "warning"
     titulo="Borrar tarea"
     [mensaje]="'¿Seguro que quieres borrar: ' + (tareaPendienteDeBorrar?.titulo ?? '') + '?'"
     textoConfirmar="Sí, borrar"
