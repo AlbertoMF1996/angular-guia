@@ -16,6 +16,8 @@ export class ConfirmModal {
   @Input() textoConfirmar = 'Sí, borrar';
   @Input() textoCancelar = 'Cancelar';
 
+  @Input() tipo: 'warning' | 'info' = 'info';
+
   @Output() confirmar = new EventEmitter<void>();
   @Output() cancelar = new EventEmitter<void>();
 

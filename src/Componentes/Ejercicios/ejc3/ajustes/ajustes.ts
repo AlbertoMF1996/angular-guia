@@ -8,6 +8,7 @@ import { CuadernoStorageService, CuadernoData } from '../cuaderno-storage.servic
   templateUrl: './ajustes.html',
   styleUrl: './ajustes.scss',
 })
+
 export class Ajustes {
   alumnoId = '';
   data!: CuadernoData;
@@ -15,10 +16,15 @@ export class Ajustes {
   constructor(private route: ActivatedRoute, private store: CuadernoStorageService) {
     // TODO:
     // 1) leer alumnoId
+    this.alumnoId = this.route.snapshot.paramMap.get('alumnoId') ?? '';
+    
     // 2) cargar data
+    this.data = this.store.load(this.alumnoId);
   }
 
   guardar(): void {
     // TODO: store.save(alumnoId, data)
+    this.store.save(this.alumnoId, this.data);
+    alert('¡Cambios guardados!'); 
   }
 }

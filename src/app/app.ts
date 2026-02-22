@@ -9,4 +9,5 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
   standalone: true
 })
 export class App {
+   alumnoId = 1;
 }

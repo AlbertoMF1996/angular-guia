@@ -77,8 +77,17 @@ export class TareasLocalstorage implements OnInit {
   }
 
   eliminar(idTarea: string): void {
-    this.tareas = this.tareas.filter(t => t.idTarea !== idTarea);
+    this.tareas = this.tareas.filter((t) => t.idTarea !== idTarea);
     this.persistir();
+  }
+
+  agregar(idTarea: string): void {
+    this.tareas = this.tareas.map((t) => {
+      if(t.idTarea !== idTarea) 
+        return t;
+
+      return {...t, completada: false, completadaEn: 0,};
+    });
   }
 
   completar(idTarea: string): void {
@@ -109,17 +118,17 @@ export class TareasLocalstorage implements OnInit {
   // Listas derivadas + filtros
   // -------------------------
   get pendientesFiltradas(): Tarea[] {
-    return this.aplicarFiltros(this.tareas.filter(t => !t.completada))
+    return this.aplicarFiltros(this.tareas.filter((t) => !t.completada))
       .sort((a, b) => b.creadaEn - a.creadaEn);
   }
 
   get completadasFiltradas(): Tarea[] {
-    return this.aplicarFiltros(this.tareas.filter(t => t.completada))
+    return this.aplicarFiltros(this.tareas.filter((t) => t.completada))
       .sort((a, b) => (b.completadaEn ?? 0) - (a.completadaEn ?? 0));
   }
 
   private aplicarFiltros(lista: Tarea[]): Tarea[] {
-    return lista.filter(t => {
+    return lista.filter((t) => {
       // Prioridad
       if (this.filtroPrioridad !== 'Todas' && t.prioridad !== this.filtroPrioridad) {
         return false;
@@ -155,7 +164,7 @@ export class TareasLocalstorage implements OnInit {
       }
 
       this.tareas = parsed
-        .filter(x => x && typeof x === 'object')
+        .filter((x) => x && typeof x === 'object')
         .map((x: any) => ({
           idTarea: String(x.idTarea ?? ''),
           titulo: String(x.titulo ?? ''),
@@ -165,7 +174,7 @@ export class TareasLocalstorage implements OnInit {
           completada: Boolean(x.completada ?? false),
           completadaEn: Number.isFinite(x.completadaEn) ? Number(x.completadaEn) : undefined,
         }))
-        .filter(t => t.idTarea && t.titulo && t.fechaMaxima);
+        .filter((t) => t.idTarea && t.titulo && t.fechaMaxima);
 
     } catch {
       this.tareas = [];

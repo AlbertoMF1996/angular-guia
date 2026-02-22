@@ -201,9 +201,15 @@
 
                 <div class="actions actions--between">
                   <span class="mini">✅ Completada</span>
+                  
+                  <button type="button" class="btn btn--danger" (click)="agregar(t.idTarea)">
+                    Agregar
+                  </button>
+                  
                   <button type="button" class="btn btn--danger" (click)="eliminar(t.idTarea)">
                     Eliminar
                   </button>
+                
                 </div>
               </article>
             }

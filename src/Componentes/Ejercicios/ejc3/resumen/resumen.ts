@@ -8,6 +8,7 @@ import { CuadernoStorageService, CuadernoData } from '../cuaderno-storage.servic
   templateUrl: './resumen.html',
   styleUrl: './resumen.scss',
 })
+
 export class Resumen {
   alumnoId = '';
   data: CuadernoData | null = null;
@@ -15,6 +16,10 @@ export class Resumen {
   constructor(private route: ActivatedRoute, private store: CuadernoStorageService) {
     // TODO:
     // 1) leer alumnoId de la ruta padre (paramMap)
+    this.alumnoId = this.route.parent?.snapshot.paramMap.get('alumnoId') ?? '';
+
     // 2) cargar data de localStorage con ese alumnoId
+    this.data = this.store.load(this.alumnoId);
+
   }
 }
